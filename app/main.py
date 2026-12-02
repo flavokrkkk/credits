@@ -52,8 +52,6 @@ app.add_exception_handler(service.GenerationNotFound, error(404))
 app.add_exception_handler(service.Conflict, error(409))
 
 
-
-
 @app.post("/topup")
 def topup(body: TopupRequest, request: Request):
     with request.app.state.pool.connection() as conn:

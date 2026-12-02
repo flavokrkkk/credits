@@ -3,7 +3,6 @@ import uuid
 import pytest
 
 
-
 def test_not_enough_credits(topup, generate, get_balance):
     topup(9)
 
@@ -55,8 +54,6 @@ def test_repeated_complete_changes_nothing(
     assert response.json()["status"] == status
     assert get_balance() == before
     assert before["balance"] == balance
-
-
 
 
 def test_successful_generation(topup, generate, complete, get_balance):

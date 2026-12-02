@@ -5,15 +5,15 @@
 
 ## Запуск
 
-Нужен Docker. Сначала создайте `.env` из примера и задайте свой пароль БД:
+Нужен Docker. Одна команда:
 
-```powershell
-Copy-Item .env.example .env
-```
-
-```
+```bash
 docker compose up --build
 ```
+
+`.env` не обязателен: без него используются значения по умолчанию (`credits`/`credits`).
+Чтобы задать свой пароль БД или порт, скопируйте пример и поправьте его:
+`cp .env.example .env` (PowerShell: `Copy-Item .env.example .env`).
 
 API: http://localhost:8000, документация Swagger: http://localhost:8000/docs.
 
@@ -21,7 +21,7 @@ API: http://localhost:8000, документация Swagger: http://localhost:8
 
 | Переменная | Назначение | По умолчанию |
 |---|---|---|
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | учётные данные БД в Docker Compose | обязательны |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | учётные данные БД в Docker Compose | `credits` |
 | `DATABASE_URL` | строка подключения при запуске без Docker; в Compose собирается из переменных выше | обязательна |
 | `DB_POOL_MIN_SIZE`, `DB_POOL_MAX_SIZE` | размер пула соединений | 1 и 10 |
 | `API_BIND_HOST`, `API_PORT` | адрес и порт, на которых Compose публикует API | 127.0.0.1 и 8000 |
@@ -36,11 +36,21 @@ Postgres применяет пользователя и пароль тольк�
 
 Идут против настоящего PostgreSQL:
 
-```
+```bash
 docker compose run --rm --build tests
 ```
 
 Без Docker: нужен свой PostgreSQL с пустой базой.
+
+macOS / Linux:
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/DBNAME" .venv/bin/python -m pytest
+```
+
+Windows (PowerShell):
 
 ```powershell
 python -m venv .venv

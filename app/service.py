@@ -56,7 +56,7 @@ def create_generation(conn: Connection, user_id: str) -> dict:
         {"user_id": user_id, "cost": GENERATION_COST},
     ).fetchone()
     if not charged:
-        raise NotEnoughCredits
+        raise NotEnoughCredits(f"недостаточно кредитов, нужно {GENERATION_COST}")
 
     generation = conn.execute(
         "INSERT INTO generations (user_id) VALUES (%s) RETURNING id, user_id, status",
@@ -78,7 +78,7 @@ def complete_generation(conn: Connection, generation_id: int, ok: bool) -> dict:
         (generation_id,),
     ).fetchone()
     if not generation:
-        raise GenerationNotFound
+        raise GenerationNotFound("задача не найдена")
 
     new_status = "done" if ok else "failed"
     if generation["status"] == new_status:

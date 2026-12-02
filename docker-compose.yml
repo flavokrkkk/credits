@@ -2,11 +2,11 @@ services:
   db:
     image: postgres:17-alpine
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:?задайте в .env, см. .env.example}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте в .env, см. .env.example}
-      POSTGRES_DB: ${POSTGRES_DB:?задайте в .env, см. .env.example}
+      POSTGRES_USER: ${POSTGRES_USER:-credits}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-credits}
+      POSTGRES_DB: ${POSTGRES_DB:-credits}
     healthcheck:
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "${POSTGRES_USER}"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "${POSTGRES_USER:-credits}"]
       interval: 2s
       timeout: 3s
       retries: 15
@@ -14,7 +14,7 @@ services:
   api:
     build: .
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-credits}:${POSTGRES_PASSWORD:-credits}@db:5432/${POSTGRES_DB:-credits}
       DB_POOL_MIN_SIZE: ${DB_POOL_MIN_SIZE:-1}
       DB_POOL_MAX_SIZE: ${DB_POOL_MAX_SIZE:-10}
     ports:
@@ -28,7 +28,7 @@ services:
     profiles: ["test"]
     command: ["pytest", "-v"]
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-credits}:${POSTGRES_PASSWORD:-credits}@db:5432/${POSTGRES_DB:-credits}
       DB_POOL_MIN_SIZE: ${DB_POOL_MIN_SIZE:-1}
       DB_POOL_MAX_SIZE: ${DB_POOL_MAX_SIZE:-10}
     depends_on:
